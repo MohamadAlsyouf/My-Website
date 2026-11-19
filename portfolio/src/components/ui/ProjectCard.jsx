@@ -66,7 +66,9 @@ function CaseStudy({ project, onClose }) {
           ))}
         </div>
         <p className="case-note">
-          Project visuals are illustrative interface studies.{' '}
+          {!project.previewImage && (
+            <>Project visuals are illustrative interface studies. </>
+          )}
           {project.liveUrl
             ? 'Explore the product for its current experience.'
             : 'Production interfaces and source code are proprietary.'}
@@ -135,10 +137,12 @@ export default function ProjectCard({ project, featured = false }) {
           transformPerspective: 1200,
         }}
       >
-        <ProjectPreview kind={project.kind} />
-        <span className="project-visual-index mono">
-          {project.number} / SELECTED WORK
-        </span>
+        <ProjectPreview kind={project.kind} image={project.previewImage} />
+        {!project.previewImage && (
+          <span className="project-visual-index mono">
+            {project.number} / SELECTED WORK
+          </span>
+        )}
       </motion.div>
       <div className="project-info">
         <p className="project-eyebrow mono">{project.eyebrow}</p>

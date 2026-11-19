@@ -1,8 +1,9 @@
 import { motion } from 'framer-motion'
 import { useTheme } from '../../context/ThemeContext'
-import { personalInfo, metrics } from '../../data/content'
+import { personalInfo } from '../../data/content'
 import Icon from '../ui/Icon'
 import InterestShowcase from '../ui/InterestShowcase'
+import RotatingRole from '../ui/RotatingRole'
 export default function Hero() {
   const { reducedMotion } = useTheme()
   const entrance = {
@@ -12,9 +13,7 @@ export default function Hero() {
   return (
     <section id="hero" className="hero page-width">
       <div className="hero-topline">
-        <span className="mono">
-          <span className="tiny-cross">✳</span> FULL STACK SOFTWARE ENGINEER
-        </span>
+        <RotatingRole />
         <a className="availability" href="#contact">
           <span className="status-dot" />
           Open to the right opportunity
@@ -69,22 +68,6 @@ export default function Hero() {
           </motion.div>
         </div>
         <InterestShowcase />
-      </div>
-      <div className="hero-bottom">
-        <span className="mono">SELECTED EXPERIENCE & RESULTS</span>
-        <a href="#about" className="scroll-cue">
-          ABOUT & EXPERIENCE
-          <Icon name="down" size={15} />
-        </a>
-      </div>
-      <div className="metrics" aria-label="Selected career impact">
-        {metrics.map((metric, index) => (
-          <div className="metric" key={metric.label}>
-            <span className="metric-number mono">0{index + 1} /</span>
-            <strong>{metric.value}</strong>
-            <span>{metric.label}</span>
-          </div>
-        ))}
       </div>
     </section>
   )

@@ -10,14 +10,14 @@ export const interests = [
     kind: 'wheel',
     name: 'Three-piece wheels',
     detail:
-      'I build and source period-correct three-piece wheels for the classic BMW community. 1 of many side hustles.',
+      'I build and source period-correct three-piece wheels for the classic BMW community. 1 of my many side hustles.',
     alt: 'Exploded three-piece BBS-style wheel with a gold mesh center, polished barrel, and separate outer lip.',
   },
   {
     kind: 'pi',
     name: 'I dabble',
     detail:
-      'I bought a Raspberry Pi to experiment with embedded software and personal hardware projects. Shoutout Codex.',
+      'I bought a Raspberry Pi to experiment with embedded software and personal hardware projects. Shoutout Claude.',
     alt: 'Detailed green Raspberry Pi 5 board with processor, GPIO pins, USB ports, and Ethernet socket.',
   },
   {

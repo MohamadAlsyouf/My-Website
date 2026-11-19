@@ -27,7 +27,7 @@ export default function Projects() {
       </div>
       <div className="work-footnote">
         <p>
-          <span className="tiny-cross">✳</span> Interface visuals are
+          <span className="tiny-cross">✳</span> Focus 360 interface visuals are
           illustrative.
         </p>
         <a

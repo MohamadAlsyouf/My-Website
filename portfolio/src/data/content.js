@@ -12,6 +12,19 @@ export const personalInfo = {
   availability: 'Open to the right opportunity',
 }
 
+export const heroRoles = [
+  'Full stack Engineer',
+  'Frontend Engineer',
+  'AI Native Engineer',
+  'Product Engineer',
+  'Mobile Dev',
+  'App Design',
+  'AWS / Cloud Enjoyer',
+  'Scrum Master',
+  "Professional DIY'er",
+  'BMW Enthusiast',
+]
+
 export const metrics = [
   {
     value: '1M+',
@@ -93,6 +106,12 @@ export const projects = [
     liveUrl: 'https://arkan-app.com',
     githubUrl: null,
     kind: 'arkan',
+    previewImage: {
+      src: '/projects/arkan.png',
+      alt: 'Arkan Islamic companion app with Quran, prayer, and learning features, shown on a phone and laptop.',
+      width: 1983,
+      height: 793,
+    },
     role: 'Independent product development',
     details: [
       'An independent mobile app for faith-based learning.',

@@ -283,6 +283,28 @@ h2 {
   color: var(--accent);
   font-size: 18px;
 }
+.hero-role-words {
+  display: inline-grid;
+  align-items: center;
+  white-space: nowrap;
+}
+.hero-role-sizer,
+.hero-role-word {
+  grid-area: 1 / 1;
+}
+.hero-role-sizer {
+  visibility: hidden;
+}
+.hero-role .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .availability {
   display: inline-flex;
   align-items: center;
@@ -529,7 +551,18 @@ h2 {
   background: #bed0c5;
 }
 .preview-arkan {
-  background: #e2b68e;
+  background: #02150e;
+}
+.project-arkan .project-visual {
+  min-height: 0;
+}
+.preview-image {
+  min-height: 0;
+  height: auto;
+}
+.preview-image img {
+  width: 100%;
+  height: auto;
 }
 .project-visual-index {
   color: #173a22c4;
@@ -1083,179 +1116,6 @@ h2 {
   color: #5c516c;
   border-bottom: 1px solid #5c516c;
   padding-bottom: 5px;
-}
-.mobile-mock {
-  width: 100%;
-  height: 307px;
-  position: relative;
-  overflow: hidden;
-}
-.phone {
-  width: 151px;
-  height: 286px;
-  border: 5px solid #35312a;
-  border-radius: 25px;
-  background: #faf4e8;
-  position: absolute;
-  left: 43%;
-  top: 34px;
-  transform: rotate(12deg);
-  box-shadow: 12px 12px 25px #76553840;
-  color: #5b4c36;
-  transition: transform 600ms;
-}
-.project-visual:hover .phone {
-  transform: rotate(7deg) translateY(-6px);
-}
-.phone-camera {
-  width: 43px;
-  height: 12px;
-  background: #35312a;
-  position: absolute;
-  top: -2px;
-  left: calc(50% - 21px);
-  border-radius: 0 0 9px 9px;
-}
-.phone-status {
-  padding: 7px 9px;
-  font-size: 5px;
-  font-weight: 700;
-  display: flex;
-  justify-content: space-between;
-}
-.phone-content {
-  padding: 8px 12px;
-}
-.arkan-brand {
-  font-size: 19px;
-  color: #927145;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  font-weight: 600;
-}
-.arkan-brand > span {
-  font-size: 12px;
-  letter-spacing: -1px;
-}
-.phone-content > small {
-  display: block;
-  font-size: 4px;
-  letter-spacing: 0.8px;
-  color: #ac9879;
-  margin-top: 15px;
-}
-.phone-content h4 {
-  font-size: 23px;
-  letter-spacing: -1px;
-  line-height: 1.05;
-  margin-top: 6px;
-}
-.phone-orbit {
-  width: 70px;
-  height: 70px;
-  border: 1px solid #d4c5a4;
-  border-radius: 50%;
-  margin: 7px auto;
-  position: relative;
-  display: grid;
-  place-items: center;
-}
-.phone-orbit::before,
-.phone-orbit::after {
-  content: '';
-  position: absolute;
-  inset: 8px -4px;
-  border: 1px solid #d4c5a4;
-  border-radius: 50%;
-  transform: rotate(45deg);
-}
-.phone-orbit::after {
-  transform: rotate(-45deg);
-}
-.phone-orbit > span {
-  font-size: 37px;
-  color: #9a8054;
-}
-.phone-learning {
-  padding: 9px;
-  background: #eee6d4;
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-top: 7px;
-}
-.phone-learning > span:first-child {
-  font-size: 4px;
-  color: #ac9879;
-  letter-spacing: 0.4px;
-}
-.phone-learning > strong {
-  font-size: 7px;
-  font-weight: 500;
-}
-.phone-progress {
-  height: 3px;
-  background: #ded2b7;
-  border-radius: 2px;
-  margin-top: 4px;
-}
-.phone-progress > i {
-  display: block;
-  width: 62%;
-  height: 100%;
-  background: #9c8357;
-  border-radius: 2px;
-}
-.phone-tabbar {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 8px 0;
-  font-size: 12px;
-  color: #a48c65;
-}
-.arkan-art-label {
-  position: absolute;
-  top: 60px;
-  left: 25px;
-  font:
-    6px/1.8 'IBM Plex Mono',
-    monospace;
-  letter-spacing: 1px;
-  color: #74573c;
-}
-.phone-halo {
-  position: absolute;
-  border: 1px solid #b28a6344;
-  border-radius: 50%;
-}
-.halo-one {
-  width: 250px;
-  height: 250px;
-  left: 19%;
-  top: 37px;
-}
-.halo-two {
-  width: 320px;
-  height: 320px;
-  left: 12%;
-  top: 3px;
-}
-.mobile-float-label {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  position: absolute;
-  bottom: 37px;
-  left: 26px;
-  background: #faedda;
-  padding: 9px 12px;
-  border-radius: 4px;
-  font-size: 8px;
-  color: #6e5637;
-  transform: rotate(-8deg);
-  border: 1px solid #fff6;
 }
 .about-section {
   background: var(--section);
@@ -2320,9 +2180,6 @@ h2 {
   .home-mock {
     width: 78%;
     max-width: 350px;
-  }
-  .mobile-mock {
-    height: 310px;
   }
   .about-intro {
     grid-template-columns: 1fr;

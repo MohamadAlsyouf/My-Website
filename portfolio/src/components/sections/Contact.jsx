@@ -70,9 +70,11 @@ export default function Contact() {
         <a className="footer-brand" href="#hero" aria-label="Back to top">
           <BrandMark />
           <span>
-            {personalInfo.title}
+            Thoughtfully engineered.
             <br />
-            <strong>{personalInfo.name}</strong>
+            <strong>By Mohamad Alsyouf.</strong>
+            <br />
+            (and Claude lol)
           </span>
         </a>
         <div className="footer-links">

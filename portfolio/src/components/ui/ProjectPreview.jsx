@@ -127,64 +127,25 @@ function HomeExperience() {
     </div>
   )
 }
-function MobileExperience() {
-  return (
-    <div className="mobile-mock">
-      <div className="phone-halo halo-one" />
-      <div className="phone-halo halo-two" />
-      <span className="arkan-art-label">
-        FAITH-BASED
-        <br />
-        LEARNING APP
-      </span>
-      <div className="phone">
-        <div className="phone-camera" />
-        <div className="phone-status">
-          9:41 <span>••• ▰</span>
-        </div>
-        <div className="phone-content">
-          <div className="arkan-brand">
-            أركان <span>arkan</span>
-          </div>
-          <small>FAITH-BASED LEARNING</small>
-          <h4>
-            Continue
-            <br />
-            learning.
-          </h4>
-          <div className="phone-orbit">
-            <span>✦</span>
-          </div>
-          <div className="phone-learning">
-            <span>LEARNING PROGRESS</span>
-            <strong>Current lesson</strong>
-            <span className="phone-progress">
-              <i />
-            </span>
-          </div>
-          <div className="phone-tabbar">
-            <span>⌂</span>
-            <span>▤</span>
-            <span>◉</span>
-          </div>
-        </div>
+export default function ProjectPreview({ kind, image }) {
+  if (image) {
+    return (
+      <div className={`project-preview preview-${kind} preview-image`}>
+        <img
+          src={image.src}
+          alt={image.alt}
+          width={image.width}
+          height={image.height}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
-      <div className="mobile-float-label">
-        <Icon name="code" size={15} /> React Native & TypeScript
-      </div>
-    </div>
-  )
-}
-export default function ProjectPreview({ kind }) {
+    )
+  }
+
   return (
     <div className={`project-preview preview-${kind}`} aria-hidden="true">
-      {kind === 'erp' ? (
-        <Dashboard />
-      ) : kind === 'next' ? (
-        <HomeExperience />
-      ) : (
-        <MobileExperience />
-      )}
+      {kind === 'erp' ? <Dashboard /> : <HomeExperience />}
       <span className="preview-caption">CONCEPT VISUALIZATION</span>
     </div>
   )

@@ -60,7 +60,7 @@ function DevelopmentTools() {
         </div>
         <div>
           <dt>Testing</dt>
-          <dd>Cypress, Postman</dd>
+          <dd>Cypress, Postman, Playwright</dd>
         </div>
         <div>
           <dt>Project planning</dt>
