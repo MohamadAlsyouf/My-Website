@@ -17,12 +17,8 @@ export default function Projects() {
         </div>
       </Reveal>
       <div className="projects-grid">
-        {projects.map((project, index) => (
-          <ProjectCard
-            key={project.id}
-            project={project}
-            featured={index === 0}
-          />
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
       <div className="work-footnote">

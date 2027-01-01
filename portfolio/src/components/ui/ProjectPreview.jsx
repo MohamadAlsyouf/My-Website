@@ -131,6 +131,9 @@ export default function ProjectPreview({ kind, image }) {
   if (image) {
     return (
       <div className={`project-preview preview-${kind} preview-image`}>
+        {kind === 'leo-to-geo' && (
+          <img className="leo-headline" src={image.src} alt="" loading="lazy" />
+        )}
         <img
           src={image.src}
           alt={image.alt}
@@ -146,7 +149,6 @@ export default function ProjectPreview({ kind, image }) {
   return (
     <div className={`project-preview preview-${kind}`} aria-hidden="true">
       {kind === 'erp' ? <Dashboard /> : <HomeExperience />}
-      <span className="preview-caption">CONCEPT VISUALIZATION</span>
     </div>
   )
 }

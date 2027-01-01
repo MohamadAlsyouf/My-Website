@@ -65,41 +65,53 @@ function CaseStudy({ project, onClose }) {
             <span key={tech}>{tech}</span>
           ))}
         </div>
-        <p className="case-note">
-          {!project.previewImage && (
-            <>Project visuals are illustrative interface studies. </>
-          )}
-          {project.liveUrl
-            ? 'Explore the product for its current experience.'
-            : 'Production interfaces and source code are proprietary.'}
-        </p>
-        {project.liveUrl ? (
-          <a
-            className="button button-primary"
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Visit {project.kind === 'arkan' ? 'Arkan' : 'project'}
-            <Icon />
-          </a>
-        ) : (
-          <a
-            className="button button-primary"
-            href="#contact"
-            onClick={() => onClose(false)}
-          >
-            Contact me
-            <Icon />
-          </a>
+        {!project.liveUrl && !project.githubUrl && (
+          <p className="case-note">
+            Project visuals are illustrative interface studies. Production
+            interfaces and source code are proprietary.
+          </p>
         )}
+        <div className="case-actions">
+          {project.liveUrl && (
+            <a
+              className="button button-primary"
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {project.liveLabel}
+              <Icon />
+            </a>
+          )}
+          {project.githubUrl && (
+            <a
+              className="text-link"
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              View on GitHub
+              <Icon size={16} />
+            </a>
+          )}
+          {!project.liveUrl && !project.githubUrl && (
+            <a
+              className="button button-primary"
+              href="#contact"
+              onClick={() => onClose(false)}
+            >
+              Contact me
+              <Icon />
+            </a>
+          )}
+        </div>
       </div>
     </dialog>,
     document.body,
   )
 }
 
-export default function ProjectCard({ project, featured = false }) {
+export default function ProjectCard({ project }) {
   const [open, setOpen] = useState(false)
   const trigger = useRef(null)
   const { reducedMotion } = useTheme()
@@ -121,9 +133,7 @@ export default function ProjectCard({ project, featured = false }) {
       )
   }, [])
   return (
-    <Reveal
-      className={`project-card ${featured ? 'featured-project' : ''} project-${project.kind}`}
-    >
+    <Reveal className={`project-card project-${project.kind}`}>
       <motion.div
         className="project-visual"
         onPointerMove={move}
@@ -138,14 +148,12 @@ export default function ProjectCard({ project, featured = false }) {
         }}
       >
         <ProjectPreview kind={project.kind} image={project.previewImage} />
-        {!project.previewImage && (
-          <span className="project-visual-index mono">
-            {project.number} / SELECTED WORK
-          </span>
-        )}
       </motion.div>
       <div className="project-info">
-        <p className="project-eyebrow mono">{project.eyebrow}</p>
+        <p className="project-eyebrow mono">
+          <span aria-hidden="true">{project.number}</span>
+          {project.eyebrow}
+        </p>
         <h3>{project.title}</h3>
         <p className="project-description">{project.description}</p>
         <div className="project-impact">
